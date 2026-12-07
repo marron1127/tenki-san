@@ -8,89 +8,95 @@
   <style>
 :root {
   --ink: #173b59;
-  --muted: #668198;
+  --muted: #58748c;
   --blue: #2c83c5;
-  --blue-dark: #17649f;
+  --blue-dark: #145c94;
   --sky: #eaf5ff;
   --line: #dceaf5;
   --orange: #f4a640;
-  --shadow: 0 8px 22px rgba(38, 91, 128, 0.09);
+  --shadow: 0 8px 24px rgba(38, 91, 128, 0.10);
 }
 
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
+  width: 100%;
   height: 100%;
 }
 
 body {
   color: var(--ink);
   background:
-    radial-gradient(circle at 8% 5%, rgba(255, 220, 153, .35), transparent 25rem),
-    linear-gradient(145deg, #f5fbff 0%, #e8f4ff 55%, #fff8ed 100%);
+    radial-gradient(circle at 8% 5%, rgba(255, 220, 153, .38), transparent 35rem),
+    linear-gradient(145deg, #f3faff 0%, #e5f2ff 55%, #fff7eb 100%);
   font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 .page-shell {
-  width: min(1440px, 100%);
+  width: 100%;
   height: 100dvh;
-  margin: 0 auto;
-  padding: clamp(12px, 2vh, 24px) clamp(16px, 2.5vw, 36px);
+  padding: clamp(10px, 1.5vh, 20px) clamp(14px, 2vw, 28px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.8vh, 20px);
+  gap: clamp(8px, 1.2vh, 16px);
 }
 
 main {
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: clamp(12px, 2vh, 24px);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(10px, 1.8vh, 22px);
 }
 
 .forecast-section {
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
 .section-heading {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin: 0 4px clamp(8px, 1.2vh, 14px);
+  margin: 0 4px clamp(6px, 1vh, 12px);
+}
+
+.section-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .section-kicker {
-  display: block;
-  margin: 0 0 2px;
   color: var(--blue);
-  font-size: .72rem;
+  font-size: clamp(.75rem, 1.2vmin, 1rem);
   font-weight: 800;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
 }
 
 .section-heading h2 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.3rem, 2.8vmin, 2.3rem);
   letter-spacing: .04em;
+  line-height: 1.1;
 }
 
 .heading-right {
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: clamp(12px, 2vw, 28px);
 }
 
 .section-note {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(.8rem, 1.1vw, .95rem);
+  font-size: clamp(.85rem, 1.6vmin, 1.25rem);
+  font-weight: 600;
 }
 
 .live-clock {
@@ -98,75 +104,90 @@ main {
   align-items: baseline;
   gap: 10px;
   color: var(--muted);
-  font-size: clamp(.8rem, 1.1vw, .92rem);
+  font-size: clamp(.85rem, 1.6vmin, 1.25rem);
   white-space: nowrap;
 }
 
 .live-clock strong {
   color: var(--ink);
-  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+  font-size: clamp(1.3rem, 2.8vmin, 2.3rem);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .weather-grid {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 22px);
+  gap: clamp(10px, 1.6vw, 24px);
 }
 
 .weather-card {
   position: relative;
   overflow: hidden;
   min-width: 0;
-  padding: clamp(14px, 2vh, 24px) clamp(14px, 2vw, 24px);
+  min-height: 0;
+  padding: clamp(10px, 1.6vh, 22px) clamp(12px, 1.8vw, 24px);
   border: 1px solid rgba(255,255,255,.95);
-  border-radius: 20px;
-  background: rgba(255,255,255,.94);
+  border-radius: clamp(16px, 2vmin, 26px);
+  background: rgba(255,255,255,.95);
   box-shadow: var(--shadow);
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-evenly;
+  align-items: center;
 }
 
 .weather-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 6px;
-  background: linear-gradient(90deg, #66b9e9, #9dd8ee);
+  height: clamp(5px, 0.8vh, 8px);
+  background: linear-gradient(90deg, #4daae3, #8fd3ee);
 }
 
 .tomorrow-section .weather-card::before {
-  background: linear-gradient(90deg, #ffbf66, #ffdf9e);
+  background: linear-gradient(90deg, #f7b04a, #ffd98e);
 }
 
 .city-name {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-size: clamp(1.15rem, 2.6vmin, 2.1rem);
   font-weight: 800;
-}
-
-.weather-icon {
-  display: block;
-  margin: clamp(4px, 0.8vh, 10px) 0 2px;
-  font-size: clamp(2.4rem, 5vh, 4.2rem);
   line-height: 1.15;
 }
 
+.weather-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(54px, 11vmin, 125px);
+  height: clamp(54px, 11vmin, 125px);
+  margin: 0 auto;
+}
+
+.weather-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .weather-description {
-  margin: 0 0 clamp(6px, 1vh, 10px);
+  margin: 0;
   color: var(--muted);
-  font-size: clamp(.9rem, 1.3vw, 1.05rem);
+  font-size: clamp(1rem, 2vmin, 1.55rem);
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .main-temperature {
   margin: 0;
   color: var(--blue-dark);
-  font-size: clamp(2.1rem, 4.4vh, 3.6rem);
-  line-height: 1.05;
+  font-size: clamp(2.4rem, 6.2vmin, 5.2rem);
+  line-height: 1;
   font-weight: 800;
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
@@ -176,65 +197,78 @@ main {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: clamp(8px, 1.3vh, 14px);
+  gap: 4px clamp(12px, 2vw, 28px);
   color: var(--muted);
-  font-size: clamp(.8rem, 1.1vw, .94rem);
+  font-size: clamp(.9rem, 1.8vmin, 1.4rem);
 }
 
-.detail-row strong { color: var(--ink); }
+.detail-row strong {
+  color: var(--ink);
+  font-weight: 800;
+}
 
 .temp-range {
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 14px;
-  margin: clamp(6px, 1.2vh, 12px) 0 2px;
+  gap: clamp(12px, 2vw, 28px);
 }
 
 .temp-range .high {
-  color: #e28a2d;
-  font-size: clamp(1.5rem, 3vh, 2.15rem);
+  color: #df7d1c;
+  font-size: clamp(1.8rem, 4.5vmin, 3.6rem);
   font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .temp-range .low {
-  color: #3987b8;
-  font-size: clamp(1.3rem, 2.5vh, 1.85rem);
+  color: #2b7eb3;
+  font-size: clamp(1.55rem, 3.8vmin, 3rem);
   font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.temp-range small { font-size: .48em; margin-left: 2px; }
+.temp-range small {
+  font-size: .46em;
+  margin-left: 3px;
+  font-weight: 700;
+}
 
 .loading-card {
-  min-height: 160px;
-  display: grid;
-  place-items: center;
   color: var(--muted);
+  font-size: clamp(1rem, 2vmin, 1.4rem);
 }
 
 .error-message {
   grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
   padding: 20px;
   border-radius: 16px;
   background: #fff0ed;
   color: #9b4435;
   text-align: center;
+  font-size: clamp(1rem, 2vmin, 1.4rem);
 }
 
 .site-footer {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding: 0 4px;
   color: var(--muted);
-  font-size: .78rem;
+  font-size: clamp(.72rem, 1.2vmin, .95rem);
 }
 
 @media (max-width: 760px) {
   html, body { height: auto; }
   .page-shell { height: auto; min-height: 100dvh; padding: 14px; gap: 18px; }
+  main { display: flex; flex-direction: column; gap: 20px; }
   .weather-grid { grid-template-columns: 1fr; }
+  .weather-card { padding: 20px; gap: 8px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .heading-right { width: 100%; justify-content: space-between; }
   .site-footer { flex-direction: column; gap: 4px; }
@@ -246,9 +280,9 @@ main {
     <main>
       <section class="forecast-section" aria-labelledby="afternoon-heading">
         <div class="section-heading">
-          <div>
-            <span class="section-kicker">TODAY</span>
+          <div class="section-title-group">
             <h2 id="afternoon-heading">今日の午後</h2>
+            <span class="section-kicker">TODAY</span>
           </div>
           <div class="heading-right">
             <p class="section-note">午後5時ごろの予報</p>
@@ -267,9 +301,9 @@ main {
 
       <section class="forecast-section tomorrow-section" aria-labelledby="tomorrow-heading">
         <div class="section-heading">
-          <div>
-            <span class="section-kicker">TOMORROW</span>
+          <div class="section-title-group">
             <h2 id="tomorrow-heading">明日の天気</h2>
+            <span class="section-kicker">TOMORROW</span>
           </div>
           <p class="section-note">最高気温・最低気温</p>
         </div>
@@ -294,20 +328,71 @@ const cities = [
   { name: "四国中央市", latitude: 33.9807, longitude: 133.5495 }
 ];
 
-// Open-Meteoの天気コードを、日本語の説明と絵文字に変換する
+// どの環境でも確実に表示されるインラインSVGアイコン
+const WEATHER_SVGS = {
+  clear: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="14" fill="#FF9E1B"/>
+    <g stroke="#FF9E1B" stroke-width="4" stroke-linecap="round">
+      <line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/>
+      <line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/>
+      <line x1="13.6" y1="13.6" x2="17.9" y2="17.9"/><line x1="46.1" y1="46.1" x2="50.4" y2="50.4"/>
+      <line x1="50.4" y1="13.6" x2="46.1" y2="17.9"/><line x1="17.9" y1="46.1" x2="13.6" y2="50.4"/>
+    </g>
+  </svg>`,
+  partlyCloudy: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="24" r="11" fill="#FF9E1B"/>
+    <g stroke="#FF9E1B" stroke-width="3.5" stroke-linecap="round">
+      <line x1="24" y1="5" x2="24" y2="9"/><line x1="5" y1="24" x2="9" y2="24"/>
+      <line x1="10.5" y1="10.5" x2="13.5" y2="13.5"/><line x1="37.5" y1="10.5" x2="34.5" y2="13.5"/>
+      <line x1="10.5" y1="37.5" x2="13.5" y2="34.5"/>
+    </g>
+    <path d="M23 48H47C52.5 48 57 43.5 57 38C57 32.8 53 28.5 47.9 28.1C46.2 21.8 40.5 17 33.5 17C25.5 17 19 23.3 18.6 31.2C14.8 32.2 12 35.7 12 39.8C12 44.3 16.9 48 23 48Z" fill="#DCE9F5" stroke="#8FB3D1" stroke-width="2.5"/>
+  </svg>`,
+  cloudy: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 48H47C53.1 48 58 43.1 58 37C58 31.2 53.6 26.5 47.9 26.1C45.9 19.1 39.5 14 32 14C23.2 14 16 20.9 15.6 29.6C11.3 30.8 8 34.7 8 39.4C8 44.2 12.9 48 19 48Z" fill="#C9DCEF" stroke="#7FA5C7" stroke-width="2.5"/>
+  </svg>`,
+  fog: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 36H47C52.5 36 57 31.5 57 26C57 20.8 53 16.5 47.9 16.1C46.2 10.3 40.8 6 34.5 6C26.9 6 20.7 11.9 20.2 19.4C16.2 20.4 13 24 13 28.3C13 32.6 15.7 36 19 36Z" fill="#D5E3F0"/>
+    <g stroke="#7FA5C7" stroke-width="4" stroke-linecap="round">
+      <line x1="12" y1="43" x2="52" y2="43"/><line x1="16" y1="51" x2="48" y2="51"/><line x1="22" y1="59" x2="42" y2="59"/>
+    </g>
+  </svg>`,
+  rain: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 40H47C52.5 40 57 35.5 57 30C57 24.8 53 20.5 47.9 20.1C46.2 13.8 40.5 9 33.5 9C25.5 9 19 15.3 18.6 23.2C14.8 24.2 12 27.7 12 31.8C12 36.3 15.1 40 19 40Z" fill="#B5CEE6" stroke="#6E99C2" stroke-width="2.5"/>
+    <g stroke="#2986CC" stroke-width="3.8" stroke-linecap="round">
+      <line x1="22" y1="46" x2="18" y2="56"/><line x1="33" y1="46" x2="29" y2="56"/><line x1="44" y1="46" x2="40" y2="56"/>
+    </g>
+  </svg>`,
+  snow: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 38H47C52.5 38 57 33.5 57 28C57 22.8 53 18.5 47.9 18.1C46.2 11.8 40.5 7 33.5 7C25.5 7 19 13.3 18.6 21.2C14.8 22.2 12 25.7 12 29.8C12 34.3 15.1 38 19 38Z" fill="#D5E6F5" stroke="#89B0D4" stroke-width="2.5"/>
+    <g fill="#4AA3E8">
+      <circle cx="21" cy="47" r="3"/><circle cx="32" cy="53" r="3"/><circle cx="43" cy="47" r="3"/>
+      <circle cx="26" cy="58" r="2.5"/><circle cx="38" cy="58" r="2.5"/>
+    </g>
+  </svg>`,
+  thunder: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 39H47C52.5 39 57 34.5 57 29C57 23.8 53 19.5 47.9 19.1C46.2 12.8 40.5 8 33.5 8C25.5 8 19 14.3 18.6 22.2C14.8 23.2 12 26.7 12 30.8C12 35.3 15.1 39 19 39Z" fill="#9EB7CF" stroke="#5B7E9E" stroke-width="2.5"/>
+    <polygon points="34,34 24,48 32,48 29,60 42,44 34,44" fill="#FFB300"/>
+  </svg>`,
+  unknown: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="22" stroke="#8FB3D1" stroke-width="4" stroke-dasharray="6 6"/>
+  </svg>`
+};
+
+// Open-Meteoの天気コードを、日本語の説明とSVGアイコンに変換する
 function getWeatherInfo(code) {
-  if (code === 0) return { text: "快晴", icon: "☀️" };
-  if (code === 1) return { text: "晴れ", icon: "🌤️" };
-  if (code === 2) return { text: "一部曇り", icon: "⛅" };
-  if (code === 3) return { text: "曇り", icon: "☁️" };
-  if ([45, 48].includes(code)) return { text: "霧", icon: "🌫️" };
-  if ([51, 53, 55, 56, 57].includes(code)) return { text: "霧雨", icon: "🌦️" };
-  if ([61, 63, 65, 66, 67].includes(code)) return { text: "雨", icon: "🌧️" };
-  if ([71, 73, 75, 77].includes(code)) return { text: "雪", icon: "❄️" };
-  if ([80, 81, 82].includes(code)) return { text: "にわか雨", icon: "🌦️" };
-  if ([85, 86].includes(code)) return { text: "にわか雪", icon: "🌨️" };
-  if ([95, 96, 99].includes(code)) return { text: "雷雨", icon: "⛈️" };
-  return { text: "情報なし", icon: "🌡️" };
+  if (code === 0) return { text: "快晴", icon: WEATHER_SVGS.clear };
+  if (code === 1) return { text: "晴れ", icon: WEATHER_SVGS.clear };
+  if (code === 2) return { text: "一部曇り", icon: WEATHER_SVGS.partlyCloudy };
+  if (code === 3) return { text: "曇り", icon: WEATHER_SVGS.cloudy };
+  if ([45, 48].includes(code)) return { text: "霧", icon: WEATHER_SVGS.fog };
+  if ([51, 53, 55, 56, 57].includes(code)) return { text: "霧雨", icon: WEATHER_SVGS.rain };
+  if ([61, 63, 65, 66, 67].includes(code)) return { text: "雨", icon: WEATHER_SVGS.rain };
+  if ([71, 73, 75, 77].includes(code)) return { text: "雪", icon: WEATHER_SVGS.snow };
+  if ([80, 81, 82].includes(code)) return { text: "にわか雨", icon: WEATHER_SVGS.rain };
+  if ([85, 86].includes(code)) return { text: "にわか雪", icon: WEATHER_SVGS.snow };
+  if ([95, 96, 99].includes(code)) return { text: "雷雨", icon: WEATHER_SVGS.thunder };
+  return { text: "情報なし", icon: WEATHER_SVGS.unknown };
 }
 
 // 気温を整数で表示する
@@ -387,7 +472,7 @@ function renderAfternoon(weatherList) {
       const w = item.afternoon;
       card.innerHTML = `
         <h3 class="city-name">${item.name}</h3>
-        <span class="weather-icon" aria-hidden="true">${w.weather.icon}</span>
+        <div class="weather-icon" aria-hidden="true">${w.weather.icon}</div>
         <p class="weather-description">${w.weather.text}</p>
         <p class="main-temperature">${formatTemperature(w.temperature)}</p>
         <div class="detail-row">
@@ -412,7 +497,7 @@ function renderTomorrow(weatherList) {
     card.className = "weather-card";
     card.innerHTML = `
       <h3 class="city-name">${item.name}</h3>
-      <span class="weather-icon" aria-hidden="true">${t.weather.icon}</span>
+      <div class="weather-icon" aria-hidden="true">${t.weather.icon}</div>
       <p class="weather-description">${t.weather.text}</p>
       <div class="temp-range">
         <span class="high">${formatTemperature(t.max)}<small>最高</small></span>
