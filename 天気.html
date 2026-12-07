@@ -211,12 +211,12 @@ main {
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(14px, 2.2vw, 32px);
 }
 
 .temp-range .high {
   color: #df7d1c;
-  font-size: clamp(1.8rem, 4.5vmin, 3.6rem);
+  font-size: clamp(1.9rem, 4.8vmin, 3.8rem);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -224,16 +224,10 @@ main {
 
 .temp-range .low {
   color: #2b7eb3;
-  font-size: clamp(1.55rem, 3.8vmin, 3rem);
+  font-size: clamp(1.65rem, 4.1vmin, 3.2rem);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.temp-range small {
-  font-size: .46em;
-  margin-left: 3px;
-  font-weight: 700;
 }
 
 .loading-card {
@@ -500,8 +494,8 @@ function renderTomorrow(weatherList) {
       <div class="weather-icon" aria-hidden="true">${t.weather.icon}</div>
       <p class="weather-description">${t.weather.text}</p>
       <div class="temp-range">
-        <span class="high">${formatTemperature(t.max)}<small>最高</small></span>
-        <span class="low">${formatTemperature(t.min)}<small>最低</small></span>
+        <span class="high">${formatTemperature(t.max)}</span>
+        <span class="low">${formatTemperature(t.min)}</span>
       </div>
       <div class="detail-row">
         <span>降水確率 <strong>${t.precipitation ?? "--"}%</strong></span>
