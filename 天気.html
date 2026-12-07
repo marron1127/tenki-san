@@ -14,7 +14,7 @@
   --sky: #eaf5ff;
   --line: #dceaf5;
   --orange: #f4a640;
-  --shadow: 0 8px 24px rgba(38, 91, 128, 0.10);
+  --shadow: 0 6px 18px rgba(38, 91, 128, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -35,11 +35,12 @@ body {
 
 .page-shell {
   width: 100%;
+  height: 100vh;
   height: 100dvh;
-  padding: clamp(10px, 1.5vh, 20px) clamp(14px, 2vw, 28px);
+  padding: clamp(6px, 0.8vh, 12px) clamp(8px, 1vw, 16px);
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.2vh, 16px);
+  gap: clamp(4px, 0.7vh, 8px);
 }
 
 main {
@@ -47,7 +48,7 @@ main {
   min-height: 0;
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: clamp(10px, 1.8vh, 22px);
+  gap: clamp(6px, 0.9vh, 12px);
 }
 
 .forecast-section {
@@ -62,40 +63,40 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
-  margin: 0 4px clamp(6px, 1vh, 12px);
+  gap: 12px;
+  margin: 0 4px clamp(3px, 0.5vh, 6px);
 }
 
 .section-title-group {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
 }
 
 .section-kicker {
   color: var(--blue);
-  font-size: clamp(.75rem, 1.2vmin, 1rem);
+  font-size: clamp(.8rem, 1.5vmin, 1.2rem);
   font-weight: 800;
   letter-spacing: .12em;
 }
 
 .section-heading h2 {
   margin: 0;
-  font-size: clamp(1.3rem, 2.8vmin, 2.3rem);
+  font-size: clamp(1.4rem, 3.4vmin, 2.8rem);
   letter-spacing: .04em;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .heading-right {
   display: flex;
   align-items: baseline;
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(10px, 1.8vw, 24px);
 }
 
 .section-note {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(.85rem, 1.6vmin, 1.25rem);
+  font-size: clamp(.9rem, 1.9vmin, 1.5rem);
   font-weight: 600;
 }
 
@@ -104,13 +105,13 @@ main {
   align-items: baseline;
   gap: 10px;
   color: var(--muted);
-  font-size: clamp(.85rem, 1.6vmin, 1.25rem);
+  font-size: clamp(.95rem, 2.1vmin, 1.65rem);
   white-space: nowrap;
 }
 
 .live-clock strong {
   color: var(--ink);
-  font-size: clamp(1.3rem, 2.8vmin, 2.3rem);
+  font-size: clamp(1.7rem, 4.2vmin, 3.5rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -120,7 +121,7 @@ main {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 24px);
+  gap: clamp(6px, 0.9vw, 14px);
 }
 
 .weather-card {
@@ -128,23 +129,21 @@ main {
   overflow: hidden;
   min-width: 0;
   min-height: 0;
-  padding: clamp(10px, 1.6vh, 22px) clamp(12px, 1.8vw, 24px);
+  padding: clamp(10px, 1.4vh, 18px) clamp(12px, 1.4vw, 22px);
   border: 1px solid rgba(255,255,255,.95);
-  border-radius: clamp(16px, 2vmin, 26px);
+  border-radius: clamp(12px, 1.6vmin, 22px);
   background: rgba(255,255,255,.95);
   box-shadow: var(--shadow);
-  text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
+  justify-content: space-between;
 }
 
 .weather-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: clamp(5px, 0.8vh, 8px);
+  height: clamp(5px, 0.7vh, 8px);
   background: linear-gradient(90deg, #4daae3, #8fd3ee);
 }
 
@@ -152,21 +151,46 @@ main {
   background: linear-gradient(90deg, #f7b04a, #ffd98e);
 }
 
+/* カード内の上中央に配置する市名 */
 .city-name {
+  flex: 0 0 auto;
   margin: 0;
+  padding: clamp(4px, 0.7vh, 10px) clamp(6px, 0.8vw, 12px) 0;
   color: var(--ink);
-  font-size: clamp(1.15rem, 2.6vmin, 2.1rem);
+  font-size: clamp(1.3rem, 3vmin, 2.5rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.card-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(4px, 0.8vw, 12px);
+}
+
+.card-left {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 0.6vh, 8px);
+  text-align: center;
 }
 
 .weather-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(54px, 11vmin, 125px);
-  height: clamp(54px, 11vmin, 125px);
-  margin: 0 auto;
+  width: clamp(72px, 17.5vmin, 230px);
+  height: clamp(72px, 17.5vmin, 230px);
+  max-width: 100%;
+  max-height: 72%;
 }
 
 .weather-icon svg {
@@ -177,60 +201,87 @@ main {
 
 .weather-description {
   margin: 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2vmin, 1.55rem);
+  color: #486782;
+  font-size: clamp(1.3rem, 3.2vmin, 2.6rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
+}
+
+.card-right {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.9vh, 12px);
+  text-align: center;
 }
 
 .main-temperature {
   margin: 0;
   color: var(--blue-dark);
-  font-size: clamp(2.4rem, 6.2vmin, 5.2rem);
-  line-height: 1;
+  font-size: clamp(3.2rem, 11vmin, 9.5rem);
+  line-height: 0.95;
   font-weight: 800;
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
 
-.detail-row {
+.temp-stack {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px clamp(12px, 2vw, 28px);
-  color: var(--muted);
-  font-size: clamp(.9rem, 1.8vmin, 1.4rem);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 0.5vh, 6px);
 }
 
-.detail-row strong {
+.temp-stack .high {
+  color: #df7d1c;
+  font-size: clamp(2.4rem, 7.4vmin, 6.2rem);
+  font-weight: 800;
+  line-height: 0.96;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp-stack .low {
+  color: #2b7eb3;
+  font-size: clamp(2.2rem, 6.8vmin, 5.6rem);
+  font-weight: 800;
+  line-height: 0.96;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-meta {
+  color: #4f6d87;
+  font-size: clamp(1.15rem, 2.9vmin, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.detail-meta strong {
   color: var(--ink);
   font-weight: 800;
 }
 
-.temp-range {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: clamp(14px, 2.2vw, 32px);
+.card-footer-center {
+  flex: 0 0 auto;
+  text-align: center;
+  color: #4f6d87;
+  font-size: clamp(1.05rem, 2.5vmin, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  padding-top: 2px;
 }
 
-.temp-range .high {
-  color: #df7d1c;
-  font-size: clamp(1.9rem, 4.8vmin, 3.8rem);
+.card-footer-center strong {
+  color: var(--ink);
   font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.temp-range .low {
-  color: #2b7eb3;
-  font-size: clamp(1.65rem, 4.1vmin, 3.2rem);
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .loading-card {
+  display: grid;
+  place-items: center;
   color: var(--muted);
   font-size: clamp(1rem, 2vmin, 1.4rem);
 }
@@ -254,15 +305,24 @@ main {
   gap: 12px;
   padding: 0 4px;
   color: var(--muted);
-  font-size: clamp(.72rem, 1.2vmin, .95rem);
+  font-size: clamp(.7rem, 1.15vmin, .9rem);
+  line-height: 1.1;
 }
 
 @media (max-width: 760px) {
   html, body { height: auto; }
-  .page-shell { height: auto; min-height: 100dvh; padding: 14px; gap: 18px; }
-  main { display: flex; flex-direction: column; gap: 20px; }
+  .page-shell { height: auto; min-height: 100vh; min-height: 100dvh; padding: 12px; gap: 16px; }
+  main { display: flex; flex-direction: column; gap: 18px; }
   .weather-grid { grid-template-columns: 1fr; }
-  .weather-card { padding: 20px; gap: 8px; }
+  .weather-card { min-height: 175px; padding: 16px; gap: 8px; }
+  .city-name { padding: 2px 4px 0; }
+  .weather-icon { width: 92px; height: 92px; }
+  .weather-description { font-size: 1.35rem; }
+  .main-temperature { font-size: 4rem; }
+  .temp-stack .high { font-size: 2.8rem; }
+  .temp-stack .low { font-size: 2.5rem; }
+  .detail-meta { font-size: 1.2rem; }
+  .card-footer-center { font-size: 1.1rem; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .heading-right { width: 100%; justify-content: space-between; }
   .site-footer { flex-direction: column; gap: 4px; }
@@ -279,7 +339,6 @@ main {
             <span class="section-kicker">TODAY</span>
           </div>
           <div class="heading-right">
-            <p class="section-note">午後5時ごろの予報</p>
             <div class="live-clock">
               <span id="today-date">日付を取得中</span>
               <strong id="current-time">--:--</strong>
@@ -461,17 +520,25 @@ function renderAfternoon(weatherList) {
     card.className = "weather-card";
 
     if (!item.afternoon) {
-      card.innerHTML = `<h3 class="city-name">${item.name}</h3><p>午後の予報データがありません</p>`;
+      card.innerHTML = `<h3 class="city-name">${item.name}</h3><div class="loading-card"><p>午後の予報データがありません</p></div>`;
     } else {
       const w = item.afternoon;
       card.innerHTML = `
         <h3 class="city-name">${item.name}</h3>
-        <div class="weather-icon" aria-hidden="true">${w.weather.icon}</div>
-        <p class="weather-description">${w.weather.text}</p>
-        <p class="main-temperature">${formatTemperature(w.temperature)}</p>
-        <div class="detail-row">
-          <span>降水確率 <strong>${w.precipitation ?? "--"}%</strong></span>
-          <span>予報時刻 <strong>${w.time.slice(11, 16)}</strong></span>
+        <div class="card-body">
+          <div class="card-left">
+            <div class="weather-icon" aria-hidden="true">${w.weather.icon}</div>
+            <p class="weather-description">${w.weather.text}</p>
+          </div>
+          <div class="card-right">
+            <p class="main-temperature">${formatTemperature(w.temperature)}</p>
+            <div class="detail-meta">
+              <span>降水確率 <strong>${w.precipitation ?? "--"}%</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer-center">
+          <span>予報 <strong>${w.time.slice(11, 16)}</strong></span>
         </div>
       `;
     }
@@ -491,14 +558,20 @@ function renderTomorrow(weatherList) {
     card.className = "weather-card";
     card.innerHTML = `
       <h3 class="city-name">${item.name}</h3>
-      <div class="weather-icon" aria-hidden="true">${t.weather.icon}</div>
-      <p class="weather-description">${t.weather.text}</p>
-      <div class="temp-range">
-        <span class="high">${formatTemperature(t.max)}</span>
-        <span class="low">${formatTemperature(t.min)}</span>
-      </div>
-      <div class="detail-row">
-        <span>降水確率 <strong>${t.precipitation ?? "--"}%</strong></span>
+      <div class="card-body">
+        <div class="card-left">
+          <div class="weather-icon" aria-hidden="true">${t.weather.icon}</div>
+          <p class="weather-description">${t.weather.text}</p>
+        </div>
+        <div class="card-right">
+          <div class="temp-stack">
+            <span class="high">${formatTemperature(t.max)}</span>
+            <span class="low">${formatTemperature(t.min)}</span>
+          </div>
+          <div class="detail-meta">
+            <span>降水確率 <strong>${t.precipitation ?? "--"}%</strong></span>
+          </div>
+        </div>
       </div>
     `;
     grid.appendChild(card);
@@ -520,7 +593,7 @@ async function loadWeather() {
       `最終更新：${now.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}`;
   } catch (error) {
     console.error(error);
-    const message = `<div class="error-message">天気情報を取得できませんでした。インターネット接続を確認して、しばらくしてから再読み込みしてください。</div>`;
+    const message = `<div class="error-message">天気情報を取得できませんでした（${error.message || "通信エラー"}）。インターネット接続を確認して、しばらくしてから再読み込みしてください。</div>`;
     afternoonGrid.innerHTML = message;
     tomorrowGrid.innerHTML = message;
   }
