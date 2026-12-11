@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>予讃線 運行情報</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Meiryo", "Yu Gothic", sans-serif;
+    background: #edf2f7;
+    color: #243447;
+    overflow: hidden;
+}
+
+/* 画面全体 */
+.container {
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    padding: 2vh 2vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+}
+
+/* ヘッダー */
+.header {
+    background: #17466f;
+    color: white;
+    border-radius: 16px;
+    padding: 2vh 2vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-title {
+    font-size: clamp(24px, 3vw, 46px);
+    font-weight: bold;
+}
+
+.header-sub {
+    font-size: clamp(12px, 1.3vw, 19px);
+    margin-top: 5px;
+    color: #d9e8f5;
+}
+
+.datetime {
+    text-align: right;
+}
+
+#date {
+    font-size: clamp(15px, 1.7vw, 25px);
+}
+
+#clock {
+    font-size: clamp(25px, 3vw, 44px);
+    font-weight: bold;
+}
+
+/* 全体状況 */
+.summary {
+    background: white;
+    border-radius: 16px;
+    padding: 2vh 2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-left: 10px solid #8995a3;
+}
+
+.summary-label {
+    font-size: clamp(16px, 1.8vw, 26px);
+    font-weight: bold;
+}
+
+.summary-status {
+    font-size: clamp(26px, 3.5vw, 52px);
+    font-weight: bold;
+    color: #657080;
+}
+
+.summary-message {
+    font-size: clamp(12px, 1.3vw, 19px);
+    color: #657080;
+    margin-top: 5px;
+}
+
+/* 区間表示 */
+.section-title {
+    font-size: clamp(17px, 1.8vw, 27px);
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.routes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5vw;
+    flex: 1;
+    min-height: 0;
+}
+
+.route {
+    background: white;
+    border-radius: 16px;
+    padding: 2vh 1.5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 8px solid #8995a3;
+    min-width: 0;
+}
+
+.route-name {
+    font-size: clamp(17px, 1.8vw, 27px);
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.route-status {
+    font-size: clamp(25px, 2.7vw, 40px);
+    font-weight: bold;
+    text-align: center;
+    margin: 2vh 0;
+}
+
+.route-message {
+    background: #f1f4f7;
+    border-radius: 10px;
+    padding: 1.5vh 1vw;
+    font-size: clamp(13px, 1.35vw, 20px);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.route-label {
+    font-size: clamp(12px, 1.2vw, 18px);
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+/* ステータス色 */
+.normal {
+    border-color: #20a464;
+}
+
+.normal .route-status {
+    color: #16864f;
+}
+
+.delay {
+    border-color: #e9a323;
+}
+
+.delay .route-status {
+    color: #c7830c;
+}
+
+.stop {
+    border-color: #df4444;
+}
+
+.stop .route-status {
+    color: #d52e2e;
+}
+
+.unknown {
+    border-color: #8995a3;
+}
+
+.unknown .route-status {
+    color: #657080;
+}
+
+/* フッター */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: clamp(11px, 1.1vw, 16px);
+    color: #64748b;
+    padding: 0 5px;
+}
+
+.footer a {
+    color: #1769a5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    body {
+        overflow: auto;
+    }
+
+    .container {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .routes {
+        grid-template-columns: 1fr;
+    }
+
+    .route {
+        min-height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div>
+            <div class="header-title">予讃線 運行情報</div>
+            <div class="header-sub">JR四国・列車運行状況</div>
+        </div>
+
+        <div class="datetime">
+            <div id="date">----</div>
+            <div id="clock">--:--:--</div>
+        </div>
+    </header>
+
+    <!-- 全体状況 -->
+    <section class="summary" id="summary">
+        <div>
+            <div class="summary-label">現在の運行状況</div>
+            <div class="summary-message" id="summaryMessage">
+                運行情報を確認してください
+            </div>
+        </div>
+
+        <div class="summary-status" id="summaryStatus">
+            情報未取得
+        </div>
+    </section>
+
+    <!-- 区間情報 -->
+    <div class="section-title">区間別 運行状況</div>
+
+    <section class="routes">
+
+        <!-- 新居浜・西条 -->
+        <article class="route unknown" id="route1">
+            <div>
+                <div class="route-label">愛媛県東予地域</div>
+                <div class="route-name">
+                    新居浜・西条周辺
+                </div>
+            </div>
+
+            <div class="route-status" id="status1">
+                情報未取得
+            </div>
+
+            <div class="route-message" id="message1">
+                JR四国の公式情報を確認してください。
+            </div>
+        </article>
+
+        <!-- 高松～松山 -->
+        <article class="route unknown" id="route2">
+            <div>
+                <div class="route-label">予讃線・本線</div>
+                <div class="route-name">
+                    高松 ～ 松山
+                </div>
+            </div>
+
+            <div class="route-status" id="status2">
+                情報未取得
+            </div>
+
+            <div class="route-message" id="message2">
+                JR四国の公式情報を確認してください。
+            </div>
+        </article>
+
+        <!-- 松山～宇和島 -->
+        <article class="route unknown" id="route3">
+            <div>
+                <div class="route-label">予讃線・南予方面</div>
+                <div class="route-name">
+                    松山 ～ 宇和島
+                </div>
+            </div>
+
+            <div class="route-status" id="status3">
+                情報未取得
+            </div>
+
+            <div class="route-message" id="message3">
+                JR四国の公式情報を確認してください。
+            </div>
+        </article>
+
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div>
+            最終確認：<span id="updateTime">未取得</span>
+        </div>
+
+        <div>
+            <a href="https://www.jr-shikoku.co.jp/info/"
+               target="_blank" rel="noopener">
+                JR四国 公式運行情報 ↗
+            </a>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+
+// SupabaseのEdge Function URL
+const API_URL =
+"https://nrdadtjhuuliazzpeqsf.supabase.co/functions/v1/jr-traffic";
+
+
+// 時計
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("date").textContent =
+        now.getFullYear() + "年" +
+        (now.getMonth() + 1) + "月" +
+        now.getDate() + "日" +
+        ["日", "月", "火", "水", "木", "金", "土"][now.getDay()] + "曜日";
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("ja-JP", {
+            hour12: false
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// 区間情報を表示
+function updateRoute(route) {
+    const card = document.getElementById("route" + route.id);
+
+    card.className = "route " + route.status;
+
+    document.getElementById("status" + route.id).textContent =
+        route.label;
+
+    document.getElementById("message" + route.id).textContent =
+        route.message;
+}
+
+
+// 全体状況
+function updateSummary(routes) {
+
+    routes.forEach(updateRoute);
+
+    const statuses = routes.map(r => r.status);
+
+    const summary = document.getElementById("summary");
+    const title = document.getElementById("summaryStatus");
+    const message = document.getElementById("summaryMessage");
+
+    summary.className = "summary";
+
+    if (statuses.includes("stop")) {
+        title.textContent = "運転見合わせ";
+        title.style.color = "#d52e2e";
+        summary.style.borderLeftColor = "#df4444";
+
+        message.textContent =
+            "運転を見合わせている区間があります。";
+
+    } else if (statuses.includes("delay")) {
+        title.textContent = "遅延発生";
+        title.style.color = "#c7830c";
+        summary.style.borderLeftColor = "#e9a323";
+
+        message.textContent =
+            "列車に遅れが発生している区間があります。";
+
+    } else if (statuses.every(s => s === "normal")) {
+        title.textContent = "通常運転";
+        title.style.color = "#16864f";
+        summary.style.borderLeftColor = "#20a464";
+
+        message.textContent =
+            "公式発表では遅れ等の情報はありません。";
+
+    } else {
+        title.textContent = "情報確認中";
+        title.style.color = "#657080";
+        summary.style.borderLeftColor = "#8995a3";
+
+        message.textContent =
+            "運行状況を正確に確認できていません。";
+    }
+}
+
+
+// JR四国から情報を取得
+async function fetchTraffic() {
+
+    try {
+        const response = await fetch(API_URL, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("情報取得に失敗しました");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message);
+        }
+
+        updateSummary(data.routes);
+
+        document.getElementById("updateTime").textContent =
+            new Date(data.checkedAt).toLocaleTimeString("ja-JP", {
+                hour12: false
+            });
+
+    } catch (error) {
+
+        console.error(error);
+
+        const unknownRoutes = [1, 2, 3].map(id => ({
+            id,
+            status: "unknown",
+            label: "取得エラー",
+            message: "通信に失敗しました。公式サイトをご確認ください。"
+        }));
+
+        updateSummary(unknownRoutes);
+
+        document.getElementById("updateTime").textContent =
+            "取得失敗";
+    }
+}
+
+
+// 最初に取得
+fetchTraffic();
+
+// 5分ごとに更新
+setInterval(fetchTraffic, 5 * 60 * 1000);
+</script>
+
+</body>
+</html>
